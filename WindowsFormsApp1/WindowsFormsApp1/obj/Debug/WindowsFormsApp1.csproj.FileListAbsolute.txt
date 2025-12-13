@@ -48,3 +48,4 @@ C:\База Данных\WindowsFormsApp1\WindowsFormsApp1\bin\Debug\EPPlus.xml
 C:\База Данных\WindowsFormsApp1\WindowsFormsApp1\bin\Debug\Microsoft.IO.RecyclableMemoryStream.xml
 C:\База Данных\WindowsFormsApp1\WindowsFormsApp1\bin\Debug\System.Security.Cryptography.Xml.xml
 C:\База Данных\WindowsFormsApp1\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.MainForm.resources
+C:\База Данных\WindowsFormsApp1\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.RecordForm.resources

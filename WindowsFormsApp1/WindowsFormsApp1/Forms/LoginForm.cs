@@ -1,35 +1,23 @@
 ﻿using System;
-using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using Npgsql;
 using BCrypt.Net;
+using WindowsFormsApp1.Utils;
 
 namespace WindowsFormsApp1
 {
     public class LoginForm : Form
     {
-        // WinAPI для placeholder
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        private static extern int SendMessage(IntPtr hWnd, int msg, int wParam,
-            [MarshalAs(UnmanagedType.LPWStr)] string lParam);
-        private const int EM_SETCUEBANNER = 0x1501;
-
         private TextBox txtUsername;
         private TextBox txtPassword;
         private Button btnLogin;
 
-        private readonly string adminHash = "$2a$11$zvBvRxbBjaWuGN30fvyoJeiHLRgPJBv3Y9vRVr49rNsWvcaU87DW2"; // admin123
-        private readonly string userHash = "$2a$11$NNc14ir47pBosMAaCtardOnqRA7iHXnvT6M29KXb570kUGtkonoMe"; // user123
+        // Новое свойство для роли
+        public string Role { get; private set; } = "";
 
         public LoginForm()
         {
             InitializeComponent();
-            SetPlaceholder(txtUsername, "Username");
-            SetPlaceholder(txtPassword, "Password");
-        }
-
-        private void SetPlaceholder(TextBox textBox, string placeholder)
-        {
-            SendMessage(textBox.Handle, EM_SETCUEBANNER, 0, placeholder);
         }
 
         private void InitializeComponent()
@@ -52,18 +40,47 @@ namespace WindowsFormsApp1
 
         private void BtnLogin_Click(object sender, EventArgs e)
         {
-            string user = txtUsername.Text;
+            string user = txtUsername.Text.Trim();
             string pass = txtPassword.Text;
 
-            if ((user == "admin" && BCrypt.Net.BCrypt.Verify(pass, adminHash)) ||
-                (user == "user" && BCrypt.Net.BCrypt.Verify(pass, userHash)))
+            if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
             {
-                this.DialogResult = DialogResult.OK;
-                this.Close();
+                MessageBox.Show("Введите логин и пароль!");
+                return;
             }
-            else
+
+            try
             {
+                using (var conn = Db.GetConnection())
+                {
+                    using (var cmd = new NpgsqlCommand("SELECT password_hash, role FROM users WHERE username = @u", conn))
+                    {
+                        cmd.Parameters.AddWithValue("u", user);
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string hash = reader.GetString(0);
+                                string role = reader.GetString(1);
+
+                                if (BCrypt.Net.BCrypt.Verify(pass, hash))
+                                {
+                                    // Сохраняем роль в свойство
+                                    Role = role;
+                                    this.DialogResult = DialogResult.OK;
+                                    this.Close();
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+
                 MessageBox.Show("Неверный логин или пароль!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка подключения к базе: " + ex.Message);
             }
         }
     }

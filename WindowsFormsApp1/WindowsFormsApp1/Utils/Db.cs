@@ -1,5 +1,4 @@
-﻿using System;
-using Npgsql;
+﻿using Npgsql;
 using System.Configuration;
 
 namespace WindowsFormsApp1.Utils
@@ -16,7 +15,7 @@ namespace WindowsFormsApp1.Utils
         public static NpgsqlConnection GetConnection()
         {
             var conn = new NpgsqlConnection(connectionString);
-            conn.Open();
+            conn.Open(); // открываем соединение сразу
             return conn;
         }
     }

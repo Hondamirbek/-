@@ -168,5 +168,23 @@ namespace WindowsFormsApp1
                 MessageBox.Show("Ошибка: " + ex.Message);
             }
         }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // RecordForm
+            // 
+            this.ClientSize = new System.Drawing.Size(429, 253);
+            this.Name = "RecordForm";
+            this.Load += new System.EventHandler(this.RecordForm_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void RecordForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
