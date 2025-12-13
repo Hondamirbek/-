@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+**/.vs/
+
+# Build artifacts
+bin/
+obj/
+**/bin/
+**/obj/
+
+# User files
+*.exe
+*.pdb
+*.dll
+*.suo

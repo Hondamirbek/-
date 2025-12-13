@@ -170,17 +170,11 @@
     <Compile Include="Forms\RecordFormPersonnel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Reports\Report1Form.cs">
+    <Compile Include="Reports\ReportForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Reports\Report1Form.Designer.cs">
-      <DependentUpon>Report1Form.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Reports\Report2Form.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Reports\Report2Form.Designer.cs">
-      <DependentUpon>Report2Form.cs</DependentUpon>
+    <Compile Include="Reports\ReportForm.Designer.cs">
+      <DependentUpon>ReportForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Utils\Db.cs" />
     <Compile Include="Utils\DbHelper.cs" />
@@ -189,6 +183,9 @@
     <Compile Include="Utils\Validator.cs" />
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\RecordForm.resx">
+      <DependentUpon>RecordForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

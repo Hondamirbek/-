@@ -2,7 +2,6 @@
 using System;
 using System.Data;
 using System.Windows.Forms;
-using System.Xml.Linq;
 using WindowsFormsApp1.Utils;
 
 namespace WindowsFormsApp1
@@ -28,7 +27,8 @@ namespace WindowsFormsApp1
                 Height = 300,
                 ReadOnly = true,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                MultiSelect = false
             };
 
             btnAdd = new Button() { Left = 550, Top = 20, Width = 100, Text = "Добавить" };
@@ -49,6 +49,7 @@ namespace WindowsFormsApp1
             this.StartPosition = FormStartPosition.CenterParent;
         }
 
+        // Основная загрузка
         public void LoadData()
         {
             try
@@ -59,8 +60,6 @@ namespace WindowsFormsApp1
                     var dt = new DataTable();
                     da.Fill(dt);
                     dgv.DataSource = dt;
-                    foreach (DataGridViewColumn col in dgv.Columns)
-                        col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 }
             }
             catch (Exception ex)
@@ -68,11 +67,34 @@ namespace WindowsFormsApp1
                 MessageBox.Show("Ошибка загрузки данных: " + ex.Message);
             }
         }
-        //public void LoadData(int id, string name)
-        //{
-        //    txtId.Text = id.ToString();
-        //    txtName.Text = name;
-        //}
+
+        // Перегрузка: после изменения возвращаемся на изменённую строку
+        public void LoadData(int id, string name)
+        {
+            LoadData(); // обновление таблицы
+
+            try
+            {
+                foreach (DataGridViewRow row in dgv.Rows)
+                {
+                    if (row.IsNewRow) continue;
+
+                    int rowId = Convert.ToInt32(row.Cells["id"].Value);
+
+                    if (rowId == id)
+                    {
+                        row.Selected = true;
+                        dgv.CurrentCell = row.Cells["name"];
+                        dgv.FirstDisplayedScrollingRowIndex = row.Index;
+                        break;
+                    }
+                }
+            }
+            catch
+            {
+                // не критично, просто не выделим строку
+            }
+        }
 
         private void BtnAdd_Click(object sender, EventArgs e)
         {
@@ -85,7 +107,11 @@ namespace WindowsFormsApp1
 
         private void BtnEdit_Click(object sender, EventArgs e)
         {
-            if (dgv.SelectedRows.Count == 0) return;
+            if (dgv.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Выберите маршрут для изменения!");
+                return;
+            }
 
             int id = Convert.ToInt32(dgv.SelectedRows[0].Cells["id"].Value);
             string name = dgv.SelectedRows[0].Cells["name"].Value.ToString();
@@ -93,18 +119,22 @@ namespace WindowsFormsApp1
             using (var form = new AddRouteForm(id, name))
             {
                 if (form.ShowDialog() == DialogResult.OK)
-                    LoadData();
+                    LoadData(id, name);
             }
         }
 
         private void BtnDelete_Click(object sender, EventArgs e)
         {
-            if (dgv.SelectedRows.Count == 0) return;
+            if (dgv.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Выберите маршрут для удаления!");
+                return;
+            }
 
             int id = Convert.ToInt32(dgv.SelectedRows[0].Cells["id"].Value);
 
             if (MessageBox.Show("Удалить выбранный маршрут?", "Подтверждение",
-                MessageBoxButtons.YesNo) == DialogResult.Yes)
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
                 try
                 {
@@ -114,6 +144,7 @@ namespace WindowsFormsApp1
                         cmd.Parameters.AddWithValue("id", id);
                         cmd.ExecuteNonQuery();
                     }
+
                     LoadData();
                 }
                 catch (Exception ex)
@@ -121,11 +152,6 @@ namespace WindowsFormsApp1
                     MessageBox.Show("Ошибка при удалении: " + ex.Message);
                 }
             }
-        }
-
-        internal void LoadData(int id, string v)
-        {
-            throw new NotImplementedException();
         }
     }
 }

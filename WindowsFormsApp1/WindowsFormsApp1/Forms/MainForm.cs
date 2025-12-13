@@ -1,8 +1,8 @@
 ﻿using Npgsql;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
-using System.Xml.Linq;
 using WindowsFormsApp1.Utils;
 
 namespace WindowsFormsApp1
@@ -11,74 +11,111 @@ namespace WindowsFormsApp1
     {
         private MenuStrip menu;
         private DataGridView grid;
-        private string currentTable = "journal"; // какая таблица сейчас загружена
+        private string currentTable = "journal";
 
-        public MainForm()
+        private Button btnRole; // кнопка переключения роли
+        private Button btnExit; // кнопка выхода
+        private string currentRole;
+
+        public MainForm(string role)
         {
+            currentRole = role;
             InitializeForm();
-            LoadJournal(); // по умолчанию загружаем журнал
-
-            // Двойной клик по строке
+            LoadJournal();
             grid.CellDoubleClick += Grid_CellDoubleClick;
         }
 
         private void InitializeForm()
         {
+            Text = "Главное меню";
+            ClientSize = new Size(1000, 650);
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
+
+            // ------------------- Меню -------------------
             menu = new MenuStrip();
 
-            // СПРАВОЧНИКИ
             var menuSprav = new ToolStripMenuItem("СПРАВОЧНИКИ");
             var menuSpravPersonnel = new ToolStripMenuItem("Сотрудники");
             var menuSpravTransport = new ToolStripMenuItem("Транспорт");
             var menuSpravRoutes = new ToolStripMenuItem("Маршруты");
 
-            menuSpravPersonnel.Click += (s, e) => LoadPersonnel();
-            menuSpravTransport.Click += (s, e) => LoadTransport();
-            menuSpravRoutes.Click += (s, e) => LoadRoutes();
+            menuSpravPersonnel.Click += delegate { LoadPersonnel(); };
+            menuSpravTransport.Click += delegate { LoadTransport(); };
+            menuSpravRoutes.Click += delegate { LoadRoutes(); };
 
             menuSprav.DropDownItems.Add(menuSpravPersonnel);
             menuSprav.DropDownItems.Add(menuSpravTransport);
             menuSprav.DropDownItems.Add(menuSpravRoutes);
 
-            // ЖУРНАЛЫ
             var menuZhurnal = new ToolStripMenuItem("ЖУРНАЛЫ");
             var menuJournal = new ToolStripMenuItem("Журнал");
-            menuJournal.Click += (s, e) => LoadJournal();
+            menuJournal.Click += delegate { LoadJournal(); };
             menuZhurnal.DropDownItems.Add(menuJournal);
 
-            // ОТЧЕТЫ
             var menuOtchety = new ToolStripMenuItem("ОТЧЕТЫ");
-            var menuReport1 = new ToolStripMenuItem("Отчет 1");
-            var menuReport2 = new ToolStripMenuItem("Отчет 2");
-            menuReport1.Click += (s, e) => MessageBox.Show("Вывод Отчета 1");
-            menuReport2.Click += (s, e) => MessageBox.Show("Вывод Отчета 2");
-            menuOtchety.DropDownItems.Add(menuReport1);
-            menuOtchety.DropDownItems.Add(menuReport2);
+            menuOtchety.Click += delegate
+            {
+                ReportsForm f = new ReportsForm();
+                f.ShowDialog();
+            };
 
             menu.Items.Add(menuSprav);
             menu.Items.Add(menuZhurnal);
             menu.Items.Add(menuOtchety);
 
-            // DataGridView
-            grid = new DataGridView
-            {
-                Left = 10,
-                Top = 30,
-                Width = 760,
-                Height = 500,
-                ReadOnly = true,
-                AllowUserToAddRows = false,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            };
+            // ------------------- DataGridView -------------------
+            grid = new DataGridView();
+            grid.Left = 10;
+            grid.Top = 30;
+            grid.Width = ClientSize.Width - 20;
+            grid.Height = ClientSize.Height - 100;
+            grid.ReadOnly = true;
+            grid.AllowUserToAddRows = false;
+            grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            grid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 
+            // ------------------- Кнопки -------------------
+            btnRole = new Button();
+            btnRole.Text = "Роль: " + currentRole;
+            btnRole.Size = new Size(130, 35);
+            btnRole.Location = new Point(10, ClientSize.Height - 50);
+            btnRole.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnRole.Click += BtnRole_Click;
+
+            btnExit = new Button();
+            btnExit.Text = "Выход";
+            btnExit.Size = new Size(120, 35);
+            btnExit.Location = new Point(ClientSize.Width - 140, ClientSize.Height - 50);
+            btnExit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnExit.Click += delegate { Application.Exit(); };
+
+            // ------------------- Добавление контролов -------------------
             Controls.Add(menu);
             Controls.Add(grid);
-
+            Controls.Add(btnRole);
+            Controls.Add(btnExit);
             MainMenuStrip = menu;
-            Text = "Главное меню";
-            ClientSize = new System.Drawing.Size(800, 600);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
+
+            this.Resize += MainForm_Resize;
+        }
+
+        private void MainForm_Resize(object sender, EventArgs e)
+        {
+            btnRole.Location = new Point(10, ClientSize.Height - 50);
+            btnExit.Location = new Point(ClientSize.Width - 140, ClientSize.Height - 50);
+            grid.Width = ClientSize.Width - 20;
+            grid.Height = ClientSize.Height - 100;
+        }
+
+        private void BtnRole_Click(object sender, EventArgs e)
+        {
+            if (currentRole == "User")
+                currentRole = "Admin";
+            else
+                currentRole = "User";
+
+            btnRole.Text = "Роль: " + currentRole;
         }
 
         private void Grid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -98,12 +135,12 @@ namespace WindowsFormsApp1
                     RecordForm form = new RecordForm();
                     form.LoadData(id, timeOut, timeIn, autoId, routeId);
                     form.ShowDialog();
-
                     LoadJournal();
                 }
                 else if (currentTable == "personnel")
                 {
                     int id = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["id"].Value);
+
                     RecordFormPersonnel form = new RecordFormPersonnel();
                     form.LoadData(
                         id,
@@ -112,7 +149,6 @@ namespace WindowsFormsApp1
                         grid.Rows[e.RowIndex].Cells["father_name"].Value.ToString()
                     );
                     form.ShowDialog();
-
                     LoadPersonnel();
                 }
                 else if (currentTable == "transport")
@@ -131,22 +167,21 @@ namespace WindowsFormsApp1
                         driver
                     );
                     form.ShowDialog();
-
                     LoadTransport();
                 }
                 else if (currentTable == "routes")
                 {
                     int id = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["id"].Value);
+
                     RecordFormRoutes form = new RecordFormRoutes();
                     form.LoadData(id, grid.Rows[e.RowIndex].Cells["name"].Value.ToString());
                     form.ShowDialog();
-
                     LoadRoutes();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка открытия записи: " + ex.Message);
+                MessageBox.Show("Ошибка: " + ex.Message);
             }
         }
 
@@ -154,7 +189,8 @@ namespace WindowsFormsApp1
         {
             currentTable = "journal";
             string sql = @"
-                SELECT j.id, j.time_out, j.time_in, a.num AS auto_num, r.name AS route_name, j.auto_id, j.route_id
+                SELECT j.id, j.time_out, j.time_in, a.num AS auto_num, r.name AS route_name,
+                       j.auto_id, j.route_id
                 FROM journal j
                 JOIN auto a ON j.auto_id = a.id
                 JOIN routes r ON j.route_id = r.id
@@ -173,7 +209,8 @@ namespace WindowsFormsApp1
         {
             currentTable = "transport";
             string sql = @"
-                SELECT a.id, a.num, a.color, a.mark, a.personal_id, p.first_name || ' ' || p.last_name AS driver
+                SELECT a.id, a.num, a.color, a.mark, a.personal_id,
+                       p.first_name || ' ' || p.last_name AS driver
                 FROM auto a
                 JOIN auto_personnel p ON a.personal_id = p.id
                 ORDER BY a.id";
@@ -189,23 +226,30 @@ namespace WindowsFormsApp1
 
         private void LoadTableWithFK(string sql)
         {
+            NpgsqlConnection conn = null;
+            NpgsqlCommand cmd = null;
+            NpgsqlDataAdapter da = null;
+            DataTable table = null;
+
             try
             {
-                using (var conn = Db.GetConnection())
-                {
-                    var cmd = new NpgsqlCommand(sql, conn);
-                    var adapter = new NpgsqlDataAdapter(cmd);
-                    var table = new DataTable();
-                    adapter.Fill(table);
-                    grid.DataSource = table;
+                conn = Db.GetConnection();
+                cmd = new NpgsqlCommand(sql, conn);
+                da = new NpgsqlDataAdapter(cmd);
+                table = new DataTable();
+                da.Fill(table);
+                grid.DataSource = table;
 
-                    foreach (DataGridViewColumn col in grid.Columns)
-                        col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                }
+                foreach (DataGridViewColumn col in grid.Columns)
+                    col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка загрузки данных: " + ex.Message);
+                MessageBox.Show("Ошибка загрузки таблицы: " + ex.Message);
+            }
+            finally
+            {
+                if (conn != null) conn.Close();
             }
         }
     }

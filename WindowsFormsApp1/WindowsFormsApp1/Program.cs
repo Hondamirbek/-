@@ -15,7 +15,7 @@ namespace WindowsFormsApp1
             {
                 if (loginForm.ShowDialog() == DialogResult.OK)
                 {
-                    Application.Run(new MainForm()); // открыть главное окно
+                    Application.Run(new MainForm(loginForm.Role)); // открыть главное окно
                 }
                 else
                 {
