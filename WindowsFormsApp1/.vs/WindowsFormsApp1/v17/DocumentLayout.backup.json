@@ -3,7 +3,7 @@
   "WorkspaceRootPath": "C:\\\u0411\u0430\u0437\u0430 \u0414\u0430\u043D\u043D\u044B\u0445\\WindowsFormsApp1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|C:\\\u0411\u0430\u0437\u0430 \u0414\u0430\u043D\u043D\u044B\u0445\\WindowsFormsApp1\\windowsformsapp1\\forms\\recordformtransport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|c:\\\u0431\u0430\u0437\u0430 \u0434\u0430\u043D\u043D\u044B\u0445\\windowsformsapp1\\windowsformsapp1\\forms\\recordformtransport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\forms\\recordformtransport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -15,7 +15,7 @@
       "RelativeMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\forms\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|c:\\\u0431\u0430\u0437\u0430 \u0434\u0430\u043D\u043D\u044B\u0445\\windowsformsapp1\\windowsformsapp1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|C:\\\u0411\u0430\u0437\u0430 \u0414\u0430\u043D\u043D\u044B\u0445\\WindowsFormsApp1\\windowsformsapp1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{484FA5A2-1F04-45C3-8D39-A5B071D11749}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -182,8 +182,7 @@
               "ToolTip": "C:\\\u0411\u0430\u0437\u0430 \u0414\u0430\u043D\u043D\u044B\u0445\\WindowsFormsApp1\\WindowsFormsApp1\\Forms\\LoginForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
               "RelativeToolTip": "WindowsFormsApp1\\Forms\\LoginForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-12T07:34:11.119Z",
-              "EditorCaption": " [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]"
+              "WhenOpened": "2025-12-12T07:34:11.119Z"
             },
             {
               "$type": "Document",
@@ -277,8 +276,7 @@
               "RelativeToolTip": "packages\\EPPlus.8.3.1\\readme.txt",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-12-10T12:34:42.463Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-10T12:34:42.463Z"
             },
             {
               "$type": "Document",
@@ -441,8 +439,7 @@
               "RelativeToolTip": "WindowsFormsApp1\\Forms\\RecordFormTransport.Designer.cs",
               "ViewState": "AgIAAAAAAAAA/////38pwDQAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-10T11:00:10.547Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-10T11:00:10.547Z"
             },
             {
               "$type": "Document",
@@ -452,7 +449,7 @@
               "RelativeDocumentMoniker": "WindowsFormsApp1\\Forms\\RecordFormTransport.cs",
               "ToolTip": "C:\\\u0411\u0430\u0437\u0430 \u0414\u0430\u043D\u043D\u044B\u0445\\WindowsFormsApp1\\WindowsFormsApp1\\Forms\\RecordFormTransport.cs",
               "RelativeToolTip": "WindowsFormsApp1\\Forms\\RecordFormTransport.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-10T10:59:16.606Z",
               "EditorCaption": ""
@@ -467,8 +464,7 @@
               "RelativeToolTip": "WindowsFormsApp1\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-10T10:46:13.267Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-10T10:46:13.267Z"
             },
             {
               "$type": "Document",
@@ -492,8 +488,7 @@
               "RelativeToolTip": "WindowsFormsApp1\\Forms\\LoginForm.cs",
               "ViewState": "AgIAAAAAAAAANDMzMzP7vwcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-09T21:27:43.793Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-09T21:27:43.793Z"
             }
           ]
         }
